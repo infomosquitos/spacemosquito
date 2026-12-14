@@ -69,8 +69,8 @@ func setupService(t *testing.T) (*Service, store.Store, context.Context) {
 		space, title, content string
 		id                    int
 	}{
-		{"ERP", "ZCONDA -> PriceRow Import", "## Mapping\n\nCondition records from SAP become price rows; SAP price conditions are imported nightly.", 1},
-		{"ERP", "CCP-761 Price list export", "## Export\n\nThe price list export runs weekly.", 2},
+		{"ERP", "Price Condition Import", "## Mapping\n\nCondition records from SAP become price rows; SAP price conditions are imported nightly.", 1},
+		{"ERP", "PROJ-761 Price list export", "## Export\n\nThe price list export runs weekly.", 2},
 		{"TEAM", "Team offsite", "Lunch at noon, hiking afterwards.", 3},
 		{"TEAM", "Receiver setup", "The receiver validates messages.", 4},
 	}
@@ -117,7 +117,7 @@ func TestHybridFindsByMeaning(t *testing.T) {
 		t.Fatalf("hybrid: mode %s, %s", res.Mode, titles(res.Results))
 	}
 	top := res.Results[0]
-	if top.Title != "ZCONDA -> PriceRow Import" || top.Match != "semantic" {
+	if top.Title != "Price Condition Import" || top.Match != "semantic" {
 		t.Fatalf("top = %s", titles(res.Results))
 	}
 	if top.HeadingPath != "Mapping" || !strings.Contains(top.Excerpt, "Condition records") || top.SpaceKey != "ERP" || top.ConfluenceID != 1 {
@@ -127,7 +127,7 @@ func TestHybridFindsByMeaning(t *testing.T) {
 
 func TestHybridKeepsExactMatchesOnTop(t *testing.T) {
 	svc, _, ctx := setupService(t)
-	res, err := svc.Search(ctx, Request{Query: "CCP-761"})
+	res, err := svc.Search(ctx, Request{Query: "PROJ-761"})
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -207,7 +207,7 @@ func TestEvaluate(t *testing.T) {
 	svc, _, ctx := setupService(t)
 	cases := []EvalCase{
 		{Question: "how do we handle price updates from SAP", Expect: []int{1}},
-		{Question: "CCP-761", Expect: []int{2}},
+		{Question: "PROJ-761", Expect: []int{2}},
 		{Question: "where do we go hiking", Expect: []int{3}},
 	}
 	scores, err := svc.Evaluate(ctx, cases, []Mode{ModeKeyword, ModeHybrid}, 5)

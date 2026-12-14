@@ -383,4 +383,3 @@ func TestPreferServerProbes(t *testing.T) {
 		t.Fatal("cloud URL should prefer cloud")
 	}
 }
-

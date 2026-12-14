@@ -189,10 +189,10 @@ func TestRemoveLegacyHTML(t *testing.T) {
 
 func TestBuildTree_folders(t *testing.T) {
 	spaceDir := t.TempDir()
-	mkdirs(t, spaceDir, "1-Test Docs", "2-CCP-761", "3-Loose")
+	mkdirs(t, spaceDir, "1-Test Docs", "2-PROJ-761", "3-Loose")
 	pages := []store.Page{
 		{ConfluenceID: 1, Title: "Test Docs", FileDir: "/x/1-Test Docs"},
-		{ConfluenceID: 2, Title: "CCP-761", ParentConfluenceID: intp(100), FileDir: "/x/2-CCP-761"},
+		{ConfluenceID: 2, Title: "PROJ-761", ParentConfluenceID: intp(100), FileDir: "/x/2-PROJ-761"},
 		{ConfluenceID: 3, Title: "Loose", ParentConfluenceID: intp(999), FileDir: "/x/3-Loose"},
 	}
 	folders := []store.Folder{
@@ -212,7 +212,7 @@ func TestBuildTree_folders(t *testing.T) {
 		t.Fatalf("empty folder not pruned or folder missing: %+v", docs.Children)
 	}
 	sprint := docs.Children[0].Children[0]
-	if sprint.Title != "Sprint 142" || len(sprint.Children) != 1 || sprint.Children[0].Title != "CCP-761" {
+	if sprint.Title != "Sprint 142" || len(sprint.Children) != 1 || sprint.Children[0].Title != "PROJ-761" {
 		t.Fatalf("nested folder: %+v", sprint)
 	}
 }

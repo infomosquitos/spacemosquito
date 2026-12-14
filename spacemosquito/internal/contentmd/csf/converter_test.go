@@ -123,10 +123,10 @@ func TestRegistry_firstMatchWins(t *testing.T) {
 	}
 
 	cases := map[string]string{
-		`<ac:parameter ac:name="x">v</ac:parameter>`:  "strip",
-		`<ac:layout><p>x</p></ac:layout>`:             "layout",
-		`<ac:structured-macro ac:name="jira"/>`:       "jira",
-		`<ac:structured-macro ac:name="children"/>`:   "fallback",
+		`<ac:parameter ac:name="x">v</ac:parameter>`: "strip",
+		`<ac:layout><p>x</p></ac:layout>`:            "layout",
+		`<ac:structured-macro ac:name="jira"/>`:      "jira",
+		`<ac:structured-macro ac:name="children"/>`:  "fallback",
 	}
 	for fragment, wantRule := range cases {
 		sel := parse(fragment)

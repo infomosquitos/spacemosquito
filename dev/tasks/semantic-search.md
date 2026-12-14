@@ -7,7 +7,7 @@
 
 ## Problem
 
-Search everywhere (MCP `confluence_search`, REST `/api/search`, browse, CLI) is FTS5 + BM25 with AND semantics. It finds exact terms, IDs and titles, but misses pages that answer a question in other words ("how do we handle price updates from SAP" → "ZCONDA -> PriceRow Import"). The `embedder` config section exists, but nothing reads it.
+Search everywhere (MCP `confluence_search`, REST `/api/search`, browse, CLI) is FTS5 + BM25 with AND semantics. It finds exact terms, IDs and titles, but misses pages that answer a question in other words. The `embedder` config section exists, but nothing reads it.
 
 ## Goal
 
@@ -159,7 +159,7 @@ CREATE INDEX page_chunks_model ON page_chunks(model);
 
 ## Progress
 
-Slices 1–7 done (2026-11-12). Full backfill of the 956-page catalog (copy): 5,223 chunks in 9 min 23 s on Metal, 0 failures; a rerun with nothing changed takes 0.45 s. Hybrid search finds paraphrased and German questions that keyword search misses (e.g. "how is the cart recalculated when prices are outdated": keyword 0 results, hybrid → the order simulation pages). `eval-search` is ready; a 3-question smoke run showed hybrid MRR 0.75 vs semantic 1.00 (keyword noise demoting a good semantic hit), which is a candidate for RRF tuning once the real set exists.
+Slices 1–7 done (2026-11-12). Full backfill of the 956-page catalog (copy): 5,223 chunks in 9 min 23 s on Metal, 0 failures; a rerun with nothing changed takes 0.45 s. Hybrid search finds paraphrased and German questions that keyword search misses. `eval-search` is ready; a 3-question smoke run showed hybrid MRR 0.75 vs semantic 1.00 (keyword noise demoting a good semantic hit), which is a candidate for RRF tuning once the real set exists.
 
 ## Done when
 

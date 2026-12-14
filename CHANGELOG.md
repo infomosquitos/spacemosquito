@@ -31,8 +31,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [0.9.0] - 2026-11-12
 
 ### Added
-- **Semantic search**: search understands questions, not only keywords, in any language ("how is the cart recalculated when prices are outdated" finds the order simulation pages). Search is now hybrid by default — exact terms, IDs and titles still rank first, pages that match by meaning fill in — in MCP `confluence_search`, REST `/api/search`, the browse search bars and `spacemosquito search`. Choose with `mode` (`hybrid`, `keyword`, `semantic`); results say how each page matched and, for meaning matches, the section.
-- Pages are embedded locally with the multilingual bge-m3 model through llama.cpp (Metal on Apple Silicon): `serve` indexes in the background (about 10 minutes per 1,000 pages the first time, then only changed pages). Nothing leaves your machine. `spacemosquito stats` shows coverage; `reindex --embeddings` indexes in the foreground; `embedder.provider: none` turns it off.
+- **Semantic search**: search understands questions, not only keywords, in any language.
+- Pages are embedded locally with the multilingual model.
 
 ### Changed
 - Releases are archives (`spacemosquito-<os>-<arch>.tar.gz`, `.zip` on Windows) holding the CLI, its embedding helper and the llama.cpp libraries. Homebrew also installs the model (`spacemosquito-bge-m3-embeddings-model`, 635 MB) once; app upgrades do not download it again. See docs/INSTALL.md for other platforms.
@@ -88,7 +88,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [0.8.4] - 2026-10-22
 
 ### Fixed
-- Jira issue macros link to the issue again on Confluence Cloud (`JIRA: [CCP-658](https://<site>.atlassian.net/browse/CCP-658)`); Jira query macros link to the matching issue search. Server/Data Center keeps the plain key (the Jira URL is unknown there).
+- Jira issue macros link to the issue again on Confluence Cloud (`JIRA: [PROJ-658](https://<site>.atlassian.net/browse/PROJ-658)`); Jira query macros link to the matching issue search. Server/Data Center keeps the plain key (the Jira URL is unknown there).
 - `reindex --content` keeps attachment links (file previews, attachment links, the attachments list) and Jira links: it now rebuilds the page context from `metadata.json` instead of converting without it.
 
 ## [0.8.3] - 2026-10-22

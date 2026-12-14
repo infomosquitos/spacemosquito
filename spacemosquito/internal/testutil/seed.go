@@ -9,14 +9,14 @@ import (
 
 // SeedData holds stable fixture identifiers for integration assertions.
 type SeedData struct {
-	SpaceKey      string
-	SpaceName     string
-	SpaceURL      string
-	SearchTerm    string
-	SearchPageID  int
-	PageIDs       []int
-	PageTitles    map[int]string
-	PageContents  map[int]string
+	SpaceKey     string
+	SpaceName    string
+	SpaceURL     string
+	SearchTerm   string
+	SearchPageID int
+	PageIDs      []int
+	PageTitles   map[int]string
+	PageContents map[int]string
 }
 
 // DefaultSeed returns the standard fixture metadata.

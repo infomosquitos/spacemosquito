@@ -8,8 +8,8 @@ import (
 )
 
 func TestChunkPageSmallPageIsOneChunk(t *testing.T) {
-	md := "## General Information\n\n---\n\n**JIRA:** [CCP-1049](https://x/browse/CCP-1049)\n\n### Results\n\n- [x] Local tests done\n"
-	chunks := ChunkPage("Order Simulation", md)
+	md := "## General Information\n\n---\n\n**JIRA:** [PROJ-1049](https://x/browse/PROJ-1049)\n\n### Results\n\n- [x] Local tests done\n"
+	chunks := ChunkPage("Release Checklist", md)
 	if len(chunks) != 1 {
 		t.Fatalf("got %d chunks: %+v", len(chunks), chunks)
 	}
@@ -20,7 +20,7 @@ func TestChunkPageSmallPageIsOneChunk(t *testing.T) {
 	if strings.Contains(c.Text, "---") {
 		t.Errorf("horizontal rule kept: %q", c.Text)
 	}
-	if !strings.HasPrefix(c.Embed, "Order Simulation\nGeneral Information\n\n") {
+	if !strings.HasPrefix(c.Embed, "Release Checklist\nGeneral Information\n\n") {
 		t.Errorf("embed = %q", c.Embed)
 	}
 	if !strings.Contains(c.Text, "### Results") {

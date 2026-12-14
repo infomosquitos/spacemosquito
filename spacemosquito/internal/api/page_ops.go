@@ -18,9 +18,9 @@ import (
 )
 
 type pageCompareHandler struct {
-	log     logging.Sugar
-	db      store.Store
-	cfg     *config.Config
+	log       logging.Sugar
+	db        store.Store
+	cfg       *config.Config
 	sessStore *session.Store
 }
 
@@ -113,11 +113,11 @@ func (h *pageCompareHandler) handle(w http.ResponseWriter, r *http.Request) {
 }
 
 type pageRefreshHandler struct {
-	log     logging.Sugar
-	db      store.Store
-	cfg     *config.Config
+	log       logging.Sugar
+	db        store.Store
+	cfg       *config.Config
 	sessStore *session.Store
-	scr     *scraper.Scraper
+	scr       *scraper.Scraper
 }
 
 // PageRefreshHandler re-scrapes one page (sync). POST /api/pages/{confluence_id}/refresh

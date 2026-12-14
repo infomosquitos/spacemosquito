@@ -135,8 +135,8 @@ func TestTaskList_checkboxes(t *testing.T) {
 // On Confluence Cloud Jira is on the same site, so keys and queries link.
 func TestJira_cloudLinks(t *testing.T) {
 	cloud := &RenderContext{BaseURL: "https://acme.atlassian.net", Cloud: true}
-	got, _ := convert(t, `<p><ac:structured-macro ac:name="jira"><ac:parameter ac:name="key">CCP-658</ac:parameter><ac:parameter ac:name="serverId">8b67</ac:parameter></ac:structured-macro></p>`, cloud)
-	if want := "**JIRA:** [CCP-658](https://acme.atlassian.net/browse/CCP-658)"; strings.TrimSpace(got) != want {
+	got, _ := convert(t, `<p><ac:structured-macro ac:name="jira"><ac:parameter ac:name="key">PROJ-658</ac:parameter><ac:parameter ac:name="serverId">8b67</ac:parameter></ac:structured-macro></p>`, cloud)
+	if want := "**JIRA:** [PROJ-658](https://acme.atlassian.net/browse/PROJ-658)"; strings.TrimSpace(got) != want {
 		t.Errorf("key: got %q, want %q", strings.TrimSpace(got), want)
 	}
 	got, _ = convert(t, `<ac:structured-macro ac:name="jira"><ac:parameter ac:name="jqlQuery">labels = "W07"</ac:parameter></ac:structured-macro>`, cloud)

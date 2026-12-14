@@ -96,8 +96,8 @@ func TestREST_Search_returnsSeededPage(t *testing.T) {
 	ts, seed := bootSeededServer(t)
 
 	var resp struct {
-		Count   int                 `json:"count"`
-		Results []search.SearchHit  `json:"results"`
+		Count   int                `json:"count"`
+		Results []search.SearchHit `json:"results"`
 	}
 	url := ts.URL + "/api/search?q=" + seed.SearchTerm
 	if code := testutil.GETJSON(t, nil, url, &resp); code != http.StatusOK {

@@ -6,7 +6,7 @@
 
 ## Context
 
-Search everywhere (MCP `confluence_search`, REST `/api/search`, browse, CLI) is SQLite FTS5 with BM25: the title is weighted 10× and multi-word queries are AND. It is strong for exact terms, IDs (`CCP-761`) and titles. It is weak for questions phrased differently from the page ("price updates from SAP" vs "ZCONDA -> PriceRow Import"), and those are exactly what agents ask over MCP.
+Search everywhere (MCP `confluence_search`, REST `/api/search`, browse, CLI) is SQLite FTS5 with BM25: the title is weighted 10× and multi-word queries are AND. It is strong for exact terms, IDs (`PROJ-761`) and titles. It is weak for questions phrased differently from the page, and those are exactly what agents ask over MCP.
 
 Constraints:
 

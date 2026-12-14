@@ -4,11 +4,11 @@ import "testing"
 
 func TestParseSearchArgs(t *testing.T) {
 	tests := []struct {
-		args     []string
-		wantQ    string
+		args      []string
+		wantQ     string
 		wantSpace string
 		wantLimit int
-		wantErr  bool
+		wantErr   bool
 	}{
 		{[]string{"mosquito"}, "mosquito", "", 10, false},
 		{[]string{"alpha beta", "TST"}, "alpha beta", "TST", 10, false},

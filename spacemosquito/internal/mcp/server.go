@@ -162,7 +162,7 @@ func toolDefinitions() []Tool {
 			InputSchema: json.RawMessage(`{
 				"type": "object",
 				"properties": {
-					"query": {"type": "string", "description": "Search query: keywords, an ID like CCP-761, or a question in natural language"},
+					"query": {"type": "string", "description": "Search query: keywords, an ID like PROJ-761, or a question in natural language"},
 					"space": {"type": "string", "description": "Optional space key to filter"},
 					"limit": {"type": "integer", "description": "Max results (default 10)"},
 					"mode": {"type": "string", "enum": ["hybrid", "keyword", "semantic"], "description": "hybrid (default when available), keyword (exact terms, all required) or semantic (meaning only)"}

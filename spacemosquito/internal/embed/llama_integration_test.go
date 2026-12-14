@@ -38,7 +38,7 @@ func TestLlamaHelper(t *testing.T) {
 
 	query := "how do we handle price updates from SAP"
 	docs := []string{
-		"ZCONDA -> PriceRow Import: condition records exported from SAP are imported nightly as price rows.",
+		"Price Condition Import: condition records exported from SAP are imported nightly as price rows.",
 		"Team offsite agenda: lunch at 12, hiking in the afternoon.",
 	}
 	vecs, err := p.Embed(ctx, append([]string{query}, docs...))

@@ -28,7 +28,7 @@ Detail lives in `dev/tasks/<task-id>.md` when needed (no `task-` filename prefix
 - status: ready
 - goal: Extract confluence-markdown-exporter conversion behaviors (tests + Converter) and gap-analyze vs our CSF→Markdown rules; recommend follow-ups only.
 - done_when: CME capability inventory, ours crosswalk, severity-rated gap matrix, and ≤10 ranked implement/defer/ignore recommendations; no port in this task.
-- notes: Detail in [`tasks/cme-markdown-gap-analysis.md`](tasks/cme-markdown-gap-analysis.md).
+- notes: [#15](https://github.com/infomosquitos/spacemosquito/issues/15).
 
 ## semantic-search
 - status: in_progress

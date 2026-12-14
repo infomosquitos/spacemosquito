@@ -10,12 +10,12 @@ import (
 func TestSkipUnchangedPage(t *testing.T) {
 	existing := &store.Page{Version: 3}
 	tests := []struct {
-		name               string
-		force              bool
-		discoveredVersion  int
-		existing           *store.Page
-		err                error
-		wantSkip           bool
+		name              string
+		force             bool
+		discoveredVersion int
+		existing          *store.Page
+		err               error
+		wantSkip          bool
 	}{
 		{name: "unchanged", discoveredVersion: 3, existing: existing, wantSkip: true},
 		{name: "older catalog", discoveredVersion: 4, existing: existing, wantSkip: false},
